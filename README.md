@@ -14,3 +14,13 @@ Pick 1 to 24 hours (default 3). Opens at login.
 ```
 
 Needs the Xcode command line tools. Installs to `~/Applications/AwakeBar.app`.
+
+## Skip the password prompt
+
+Add a sudo rule that only allows `pmset -a disablesleep 0` and `1`. Run once:
+
+```sh
+echo "$(whoami) ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1" | sudo tee /etc/sudoers.d/awakebar && sudo chmod 440 /etc/sudoers.d/awakebar && sudo visudo -c
+```
+
+Without it the app asks for your password each time. Remove with `sudo rm /etc/sudoers.d/awakebar`.

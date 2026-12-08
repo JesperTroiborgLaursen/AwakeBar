@@ -149,6 +149,45 @@ final class AwakeModel: ObservableObject {
 
     func setLid(_ on: Bool) {
         error = nil
+        stopUserLidTimer()
+        let seconds = hours * 3600
+        let value = on ? "1" : "0"
+        let hasRootTimer = FileManager.default.fileExists(atPath: Self.lidPidFile)
+
+        if !hasRootTimer,
+           Shell.run("/usr/bin/sudo", ["-n", "/usr/bin/pmset", "-a", "disablesleep", value]).status == 0 {
+            if on { startUserLidTimer(seconds: seconds) }
+            lidUntil = on ? Date().addingTimeInterval(TimeInterval(seconds)) : nil
+            defaults.set(lidUntil, forKey: "lidUntil")
+            refreshSoon()
+            return
+        }
+
+        setLidWithPassword(on)
+    }
+
+    private func startUserLidTimer(seconds: Int) {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/bin/sh")
+        process.arguments = ["-c", "sleep \(seconds); /usr/bin/sudo -n /usr/bin/pmset -a disablesleep 0"]
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = FileHandle.nullDevice
+        if (try? process.run()) != nil {
+            defaults.set(Int(process.processIdentifier), forKey: "lidTimerPid")
+        }
+    }
+
+    private func stopUserLidTimer() {
+        let pid = defaults.integer(forKey: "lidTimerPid")
+        defaults.removeObject(forKey: "lidTimerPid")
+        guard pid > 0,
+              Shell.run("/bin/ps", ["-o", "args=", "-p", String(pid)]).output.contains("disablesleep")
+        else { return }
+        _ = Shell.run("/usr/bin/pkill", ["-P", String(pid)])
+        kill(pid_t(pid), SIGTERM)
+    }
+
+    private func setLidWithPassword(_ on: Bool) {
         let pid = Self.lidPidFile
         let stopTimer = "if [ -f \(pid) ]; then /usr/bin/pkill -P $(cat \(pid)); kill $(cat \(pid)); rm -f \(pid); fi"
         let command: String
