@@ -7,6 +7,19 @@ Small macOS menu bar app with two switches:
 
 Pick 1 to 24 hours (default 3). Opens at login.
 
+## Install from a release
+
+1. Download `AwakeBar.zip` from Releases and unzip it into `~/Applications`.
+2. The app is not signed with a Developer ID, so remove the download block once:
+
+   ```sh
+   xattr -dr com.apple.quarantine ~/Applications/AwakeBar.app
+   ```
+
+3. Open it. The cup icon shows up in the menu bar.
+
+Works on Apple Silicon and Intel, macOS 14 or newer.
+
 ## Build and install
 
 ```sh
