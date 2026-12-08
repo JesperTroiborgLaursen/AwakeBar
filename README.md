@@ -9,7 +9,7 @@ Pick 1 to 24 hours (default 3). Opens at login.
 
 Install from a release **or** build it yourself. Skipping the password prompt is optional for both.
 
-## Install from a release
+## 1A: Install from a release
 
 1. Download `AwakeBar.zip` from Releases and unzip it into `~/Applications`.
 2. The app is not signed with a Developer ID, so remove the download block once:
@@ -22,7 +22,7 @@ Install from a release **or** build it yourself. Skipping the password prompt is
 
 Works on Apple Silicon and Intel, macOS 14 or newer.
 
-## Build and install
+## 1B: Build and install
 
 ```sh
 ./build.sh install
@@ -30,7 +30,7 @@ Works on Apple Silicon and Intel, macOS 14 or newer.
 
 Needs the Xcode command line tools. Installs to `~/Applications/AwakeBar.app`.
 
-## Skip the password prompt
+## 2(Optional): Skip the password prompt
 
 Add a sudo rule that only allows `pmset -a disablesleep 0` and `1`. Run once:
 
