@@ -7,6 +7,8 @@ Small macOS menu bar app with two switches:
 
 Pick 1 to 24 hours (default 3). Opens at login.
 
+Install from a release **or** build it yourself. Skipping the password prompt is optional for both.
+
 ## Install from a release
 
 1. Download `AwakeBar.zip` from Releases and unzip it into `~/Applications`.
